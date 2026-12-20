@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify formatting, static analysis, API compatibility, lint, and tests
+        run: >
+          ./gradlew
+          spotlessCheck
+          detekt
+          apiCheck
+          :countrypicker-core:lintDebug
+          :countrypicker-compose:lintDebug
+          :countrypicker-core:testDebugUnitTest
+          :countrypicker-compose:testDebugUnitTest
+          --no-daemon
+
+      - name: Generate Dokka HTML documentation
+        run: ./gradlew :countrypicker-core:dokkaGenerateHtml :countrypicker-compose:dokkaGenerateHtml --no-daemon
+
+      - name: Publish to Maven Central
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.ORG_GRADLE_PROJECT_mavenCentralUsername }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.ORG_GRADLE_PROJECT_mavenCentralPassword }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.ORG_GRADLE_PROJECT_signingInMemoryKey }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.ORG_GRADLE_PROJECT_signingInMemoryKeyPassword }}
+        run: >
+          ./gradlew
+          :countrypicker-core:publishAndReleaseToMavenCentral
+          :countrypicker-compose:publishAndReleaseToMavenCentral
+          --no-configuration-cache
+          --no-daemon
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true

@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a bug in countrypicker-core or countrypicker-compose
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please include enough detail to reproduce it.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Module
+      options:
+        - countrypicker-core
+        - countrypicker-compose
+        - sample
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Library Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: android_version
+    attributes:
+      label: Android / Compose / Material 3 Versions
+      placeholder: "API 35, Compose BOM 2026.12.00, M3 1.5.0"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Call ...
+        2. Expected ...
+        3. Actual ...
+    validations:
+      required: true

@@ -1,0 +1,103 @@
+public final class io/github/aksx73/countrycodepicker/core/CountryCodeUtil {
+	public static final field DEFAULT_COUNTRY_CODE Ljava/lang/String;
+	public static final field DEFAULT_FLAG_FALLBACK_EMOJI Ljava/lang/String;
+	public static final field DEFAULT_MAX_PHONE_LENGTH I
+	public static final field DEFAULT_MIN_PHONE_LENGTH I
+	public static final field DEFAULT_PHONE_CODE Ljava/lang/String;
+	public static final field INSTANCE Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;
+	public final fun detectDeviceCountry (Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public static synthetic fun detectDeviceCountry$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Landroid/content/Context;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public final fun filterCountries (Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/List;
+	public static synthetic fun filterCountries$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;ILjava/lang/Object;)Ljava/util/List;
+	public final fun findCountryByIso (Ljava/lang/String;Ljava/util/List;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public static synthetic fun findCountryByIso$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public final fun findCountryByPhoneCode (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public static synthetic fun findCountryByPhoneCode$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public final fun formatFullPhoneWithPlus (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;
+	public static synthetic fun formatFullPhoneWithPlus$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun getAllCountries ()Ljava/util/List;
+	public final fun getAllowedLengthRange (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;II)Lkotlin/ranges/IntRange;
+	public static synthetic fun getAllowedLengthRange$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;IIILjava/lang/Object;)Lkotlin/ranges/IntRange;
+	public final fun getDEFAULT_PREFERRED_COUNTRY_CODES ()Ljava/util/List;
+	public final fun getDEFAULT_PRIMARY_COUNTRY_BY_PHONE_CODE ()Ljava/util/Map;
+	public final fun isValidPhoneNumber (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLio/github/aksx73/countrycodepicker/core/CountryCodeUtil$PhoneValidationRule;II)Z
+	public static synthetic fun isValidPhoneNumber$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLio/github/aksx73/countrycodepicker/core/CountryCodeUtil$PhoneValidationRule;IIILjava/lang/Object;)Z
+	public final fun isoToFlagEmoji (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun isoToFlagEmoji$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun normalizePhoneDigits (Ljava/lang/String;Z)Ljava/lang/String;
+	public static synthetic fun normalizePhoneDigits$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun parsePhoneComponents (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$ParsedPhone;
+	public static synthetic fun parsePhoneComponents$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$ParsedPhone;
+	public final fun preferredCountries (Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun preferredCountries$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun searchCountries (Ljava/lang/String;Ljava/util/List;ZZZ)Ljava/util/List;
+	public static synthetic fun searchCountries$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil;Ljava/lang/String;Ljava/util/List;ZZZILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class io/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/ranges/CharRange;Lkotlin/text/Regex;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/ranges/CharRange;Lkotlin/text/Regex;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Lkotlin/ranges/CharRange;
+	public final fun component7 ()Lkotlin/text/Regex;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/ranges/CharRange;Lkotlin/text/Regex;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public static synthetic fun copy$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/ranges/CharRange;Lkotlin/text/Regex;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun formattedName (Z)Ljava/lang/String;
+	public static synthetic fun formattedName$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun getAllowedFirstDigits ()Lkotlin/ranges/CharRange;
+	public final fun getCustomRegex ()Lkotlin/text/Regex;
+	public final fun getDisplayBadge ()Ljava/lang/String;
+	public final fun getFlagEmoji ()Ljava/lang/String;
+	public final fun getMaxLength ()I
+	public final fun getMinLength ()I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNameCode ()Ljava/lang/String;
+	public final fun getPhoneCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun localizedName (Ljava/util/Locale;Z)Ljava/lang/String;
+	public static synthetic fun localizedName$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$CountryCodeOption;Ljava/util/Locale;ZILjava/lang/Object;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/aksx73/countrycodepicker/core/CountryCodeUtil$ParsedPhone {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$ParsedPhone;
+	public static synthetic fun copy$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$ParsedPhone;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$ParsedPhone;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNameCode ()Ljava/lang/String;
+	public final fun getNationalNumber ()Ljava/lang/String;
+	public final fun getPhoneCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/aksx73/countrycodepicker/core/CountryCodeUtil$PhoneValidationRule {
+	public fun <init> ()V
+	public fun <init> (IILkotlin/ranges/CharRange;Lkotlin/text/Regex;)V
+	public synthetic fun <init> (IILkotlin/ranges/CharRange;Lkotlin/text/Regex;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Lkotlin/ranges/CharRange;
+	public final fun component4 ()Lkotlin/text/Regex;
+	public final fun copy (IILkotlin/ranges/CharRange;Lkotlin/text/Regex;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$PhoneValidationRule;
+	public static synthetic fun copy$default (Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$PhoneValidationRule;IILkotlin/ranges/CharRange;Lkotlin/text/Regex;ILjava/lang/Object;)Lio/github/aksx73/countrycodepicker/core/CountryCodeUtil$PhoneValidationRule;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedFirstDigits ()Lkotlin/ranges/CharRange;
+	public final fun getCustomRegex ()Lkotlin/text/Regex;
+	public final fun getMaxLength ()I
+	public final fun getMinLength ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/aksx73/countrycodepicker/core/R {
+}
+
