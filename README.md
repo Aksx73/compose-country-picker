@@ -118,7 +118,9 @@ val localized = CountryCodeUtil.findCountryByIso("DE")?.localizedName(Locale.GER
 
 ## Screenshots
 
-_Add light, dark, and custom-slot screenshots captured from `:sample` here._
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/picker-light.jpg" width="280" alt="Country Code Picker Light Mode" /> | <img src="docs/screenshots/picker-dark.jpg" width="280" alt="Country Code Picker Dark Mode" /> |
 
 ## Local Verification
 
